@@ -15,9 +15,13 @@ from pathlib import Path
 def main() -> int:
     here = Path(__file__).resolve().parent
     text = (here / "entry.txt").read_text(encoding="utf-8")
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "output"))
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "output")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
     target.write_text(text, encoding="utf-8")
+    sys.stdout.write(text)
+    if not text.endswith("\n"):
+        sys.stdout.write("\n")
     return 0
 
 
